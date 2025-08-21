@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hospital Management - XYZ Hospital</title>
+<style>
+  /* Reset */
+  *, *::before, *::after { margin:0; padding:0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafb;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  /* Background with tilt */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 400px; height: 400px;
+    background: url('images/hospital-bg.jpg') no-repeat center/cover;
+    opacity: 0.07;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Sticky header */
+  header {
+    background-color: #0077b6;
+    color: #fff;
+    padding: 1.5rem 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  nav a {
+    color: #caf0f8;
+    margin: 0 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+  nav a:hover,
+  nav a:focus {
+    color: #ffd60a;
+    text-decoration: underline;
+  }
+
+  /* Layout Grid */
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    padding: 0 20px;
+  }
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr;
+      padding: 0 15px;
+    }
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,119,182,0.1);
+    font-size: 0.95rem;
+  }
+  aside.sidebar h3 {
+    color: #0077b6;
+    margin-bottom: 1rem;
+  }
+  aside.sidebar ul {
+    list-style-type: disc;
+    padding-left: 18px;
+    line-height: 1.7;
+  }
+  aside.sidebar ul li + li {
+    margin-top: 12px;
+  }
+  aside.sidebar p.contact {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  /* Content section */
+  main {
+    background: #fff;
+    padding: 1.8rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,119,182,0.1);
+  }
+
+  section + section {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    color: #023e8a;
+    border-bottom: 3px solid #0077b6;
+    padding-bottom: 6px;
+  }
+
+  /* Image Gallery */
+  .image-gallery {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin: 1rem 0 1.5rem;
+  }
+  .image-gallery a img {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    border: 3px solid #0077b6;
+    cursor: pointer;
+    transition: 0.3s ease all;
+  }
+  .image-gallery a img:hover {
+    transform: scale(1.1);
+    border-color: #ffd60a;
+    box-shadow: 0 0 12px #ffd60a;
+  }
+
+  /* Lists */
+  ul {
+    list-style-type: square;
+    margin: 1rem 0 2rem 1.3rem;
+  }
+  ul li {
+    margin-bottom: 7px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  caption {
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: #0077b6;
+    font-size: 1.25rem;
+  }
+  th, td {
+    border: 1.8px solid #0077b6;
+    padding: 11px;
+    text-align: center;
+  }
+  th {
+    background-color: #023e8a;
+    color: #fff;
+  }
+  tbody tr:nth-child(even) {
+    background: #caf0f8;
+  }
+
+  /* Forms */
+  form table {
+    width: 100%;
+    border-spacing: 0 16px;
+  }
+  form td {
+    padding: 6px;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  input[type="text"], 
+  input[type="password"], 
+  input[type="number"],
+  input[type="date"], 
+  select, 
+  textarea {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1.8px solid #ccc;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus, 
+  input[type="password"]:focus, 
+  input[type="number"]:focus,
+  input[type="date"]:focus, 
+  select:focus, 
+  textarea:focus {
+    border-color: #0077b6;
+    outline: none;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input[type="submit"], input[type="reset"] {
+    background-color: #0077b6;
+    border: none;
+    color: white;
+    padding: 12px 26px;
+    margin-right: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+  }
+  input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: #023e8a;
+  }
+
+  /* Semantic elements */
+  article {
+    background-color: #dbeafe;
+    padding: 12px 18px;
+    border-radius: 10px;
+  }
+  aside {
+    background: #bbdefb;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 0.95rem;
+  }
+  figure {
+    margin: 0 auto 12px auto;
+    max-width: 300px;
+  }
+  figure img {
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+  }
+  figcaption {
+    margin-top: 7px;
+    font-style: italic;
+    text-align: center;
+    color: #02457a;
+  }
+
+  footer {
+    text-align: center;
+    margin: 45px auto 25px;
+    padding: 18px 20px;
+    background-color: #0077b6;
+    color: white;
+    border-radius: 12px;
+    max-width: 1100px;
+    letter-spacing: 1.4px;
+  }
+
+  /* Pseudo-element */
+  p::first-letter {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #0077b6;
+  }
+
+  /* Media section */
+  #media audio,
+  #media video {
+    display: block;
+    margin: 14px auto 32px;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 14px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>XYZ Hospital</h1>
+  <nav aria-label="Main navigation">
+    <a href="#home" tabindex="0">Home</a>
+    <a href="#doctors" tabindex="0">Doctors</a>
+    <a href="#patients" tabindex="0">Patients</a>
+    <a href="#appointments" tabindex="0">Appointments</a>
+    <a href="#register" tabindex="0">Register</a>
+    <a href="#media" tabindex="0">Media</a>
+  </nav>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#doctors">Doctors Timetable</a></li>
+      <li><a href="#patients">Patient Management</a></li>
+      <li><a href="#register">Registration Form</a></li>
+      <li><a href="#media">Health Media</a></li>
+    </ul>
+    <p class="contact"><strong>Contact Us</strong><br/>
+      Phone: (123) 456-7890<br/>
+      Email: info@xyzhospital.com
+    </p>
+  </aside>
+
+  <main>
+    <section id="home" tabindex="0">
+      <h2>Welcome to XYZ Hospital</h2>
+      <p>Your health is our priority. We care for your family’s well-being.</p>
+
+      <h3>Hospital Facilities</h3>
+      <div class="image-gallery">
+        <a href="images/lab-large.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="images/lab-thumb.jpg" alt="Laboratory" width="100" height="100" />
+        </a>
+        <a href="images/opd-large.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="images/opd-thumb.jpg" alt="Outpatient Department" width="100" height="100" />
+        </a>
+      </div>
+
+      <h3>Quick Navigation</h3>
+      <ul>
+        <li><a href="#doctors">Doctors Page</a></li>
+        <li><a href="#patients">Patients Page</a></li>
+        <li><a href="#appointments">Appointments Page</a></li>
+      </ul>
+    </section>
+
+    <section id="doctors" tabindex="0">
+      <h2>Doctor Timetable</h2>
+      <table border="1" cellspacing="5" cellpadding="8" summary="Weekly schedule of doctors">
+        <caption>Weekly Schedule of Doctors</caption>
+        <thead>
+          <tr>
+            <th scope="col">Doctor</th>
+            <th scope="col">Specialization</th>
+            <th scope="col">Day</th>
+            <th scope="col">Shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Dr. John Smith</td>
+            <td rowspan="2">Cardiology</td>
+            <td>Monday</td>
+            <td>Morning</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td>Evening</td>
+          </tr>
+          <tr>
+            <td>Dr. Jane Lee</td>
+            <td>Orthopedic</td>
+            <td colspan="2">Tuesday and Thursday (Full Day)</td>
+          </tr>
+          <tr>
+            <td>Dr. Emily Clark</td>
+            <td>Neurology</td>
+            <td>Friday</td>
+            <td>Morning</td>
+          </tr>
+          <tr>
+            <td>Dr. Michael Brown</td>
+            <td>Dermatology</td>
+            <td>Monday</td>
+            <td>Afternoon</td>
+          </tr>
+          <tr>
+            <td>Dr. Susan Davis</td>
+            <td>Pediatrics</td>
+            <td>Wednesday</td>
+            <td>Morning</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="register" tabindex="0">
+      <h2>Patient Registration Form</h2>
+      <form aria-label="Patient Registration Form">
+        <table>
+          <tr>
+            <td><label for="name">Name:</label></td>
+            <td><input type="text" id="name" name="name" required /></td>
+          </tr>
+          <tr>
+            <td><label for="password">Password:</label></td>
+            <td><input type="password" id="password" name="password" required /></td>
+          </tr>
+          <tr>
+            <td><label for="age">Age:</label></td>
+            <td><input type="number" id="age" name="age" min="1" max="120" /></td>
+          </tr>
+          <tr>
+            <td><label for="dob">Date of Birth:</label></td>
+            <td><input type="date" id="dob" name="dob" /></td>
+          </tr>
+          <tr>
+            <td>Gender:</td>
+            <td>
+              <input type="radio" id="male" name="gender" value="male" checked />
+              <label for="male">Male</label>
+              <input type="radio" id="female" name="gender" value="female" />
+              <label for="female">Female</label>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="department">Department:</label></td>
+            <td>
+              <select id="department" name="department">
+                <option value="cardiology">Cardiology</option>
+                <option value="orthopedic">Orthopedic</option>
+                <option value="neurology">Neurology</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><label for="notes">Notes:</label></td>
+            <td><textarea id="notes" name="notes" rows="4" cols="30"></textarea></td>
+          </tr>
+          <tr>
+            <td colspan="2" style="text-align:center;">
+              <input type="submit" value="Submit" />
+              <input type="reset" value="Reset" />
+            </td>
+          </tr>
+        </table>
+      </form>
+    </section>
+
+    <section id="patients" tabindex="0">
+      <article>
+        <header><h2>Patient Management</h2></header>
+        <p>Manage patient profiles, appointments, and medical records efficiently.</p>
+        <aside>
+          <figure>
+            <img src="images/patient.jpg" alt="Patient Care" width="200" />
+            <figcaption>Compassionate Patient Care</figcaption>
+          </figure>
+          <p>Health notifications and tips for patients.</p>
+        </aside>
+        <footer>Contact our support desk for assistance: (123) 456-7890</footer>
+      </article>
+    </section>
+
+    <section id="media" tabindex="0">
+      <h2>Health Awareness Media</h2>
+
+      <h3>Audio Message from Chief Doctor</h3>
+      <audio controls preload="metadata">
+        <source src="media/chief-doctor-message.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+
+      <h3>Hospital Introduction Video</h3>
+      <video controls width="480" preload="metadata" poster="media/video-poster.jpg">
+        <source src="media/hospital-intro.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>© 2025 XYZ Hospital. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
